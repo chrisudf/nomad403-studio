@@ -75,7 +75,7 @@ class EndpointTest(unittest.TestCase):
 
     def test_bad_input_is_refused(self):
         bad = [{}, [], None, {**GOOD, "name": " "}, {**GOOD, "enquiry": ""}, {**GOOD, "email": "nope"},
-               {**GOOD, "email": "a@b.co, c@d.co"}, {**GOOD, "name": "a\nBcc: x@y.co"}, {**GOOD, "name": 7},
+               {**GOOD, "email": "a@b.co, c@d.co"}, {**GOOD, "name": "a\x00b"}, {**GOOD, "name": 7},
                {**GOOD, "enquiry": "x" * 5001}]
         for data in bad:
             self.assertEqual(self.call(raw=json.dumps(data).encode())[0], 400, data)
@@ -101,7 +101,15 @@ class EndpointTest(unittest.TestCase):
 
     def test_failed_send_is_reported(self):
         self.resend.status = 500
-        self.assertEqual(self.call(GOOD)[0], 502)
+        self.assertEqual([self.call(GOOD)[0] for _ in range(6)], [502] * 6)
+        self.resend.status = 200
+        self.assertEqual([self.call(GOOD)[0] for _ in range(4)], [200, 200, 200, 429])
+
+    def test_pasted_whitespace_is_collapsed(self):
+        self.assertEqual(self.call({**GOOD, "name": "Ana\tChen\nBcc: x@y.co", "phone": "0400\t000 000"})[0], 200)
+        mail = self.resend.seen[0][1]
+        self.assertTrue(mail["subject"].endswith("Ana Chen Bcc: x@y.co"))
+        self.assertIn("Phone: 0400 000 000\n", mail["text"])
 
 
 if __name__ == "__main__":

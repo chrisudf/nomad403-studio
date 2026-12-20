@@ -53,6 +53,17 @@ class Limiter:
             self.total.append(now)
             return True
 
+    def refund(self, ip):
+        """Give back the latest attempt: a failed send must not use up the limits."""
+        with self.lock:
+            hits = self.ips.get(ip)
+            if hits:
+                hits.pop()
+                if not hits:
+                    del self.ips[ip]
+            if self.total:
+                self.total.pop()
+
 
 def clean(data):
     """Return the trimmed fields, or None when the enquiry is not acceptable."""
@@ -63,7 +74,8 @@ def clean(data):
         value = data.get(name, "")
         if not isinstance(value, str):
             return None
-        value = value.replace("\r\n", "\n").strip()
+        # Single-line fields may carry pasted tabs or line breaks.
+        value = value.replace("\r\n", "\n").strip() if name == "enquiry" else " ".join(value.split())
         if len(value) > limit or (name != "enquiry" and re.search(r"[\x00-\x1f\x7f]", value)):
             return None
         fields[name] = value
@@ -147,6 +159,7 @@ class Handler(BaseHTTPRequestHandler):
             send(fields)
         except (OSError, urllib.error.URLError) as error:
             print("send failed:", getattr(error, "code", type(error).__name__), flush=True)
+            self.server.limiter.refund(ip)
             return self.reply(502, ok=False)
         print("enquiry sent", flush=True)
         self.reply(200, ok=True)
