@@ -9,11 +9,13 @@
 
 ## 咨询表单
 
-姓名、邮箱和咨询内容必填，电话选填。收件人由 dist/index.html 中 enquiry-form 的 action 指定，当前为 chengqiu03@gmail.com。在线版通过 FormSubmit 转发，邮件主题为 nomad403 · New project enquiry。访客填写的邮箱用作回复地址。FormSubmit 会保留提交记录 30 天，表单下方有相应提示。
+姓名、邮箱和咨询内容必填，电话选填。dist/index.html 中 enquiry-form 的 data-endpoint 是收件接口，action 里的 mailto 地址用于备用邮件链接。访客填写的邮箱用作回复地址。
 
-在网站实际使用的地址首次提交时，收件人需要在邮箱里确认 FormSubmit 发来的激活链接。上线前请在正式域名用测试资料完成一次收件验证。更换地址后请重新验证。参阅 [FormSubmit 的说明](https://formsubmit.co/help) 和 [表单文档](https://formsubmit.co/documentation)。
+接口代码在 server/app.py，只用 Python 标准库，通过 Resend 发信，不保存也不记录咨询内容。它只接受 ALLOWED_ORIGINS 里的网站，每个 IP 每小时最多 5 次，每天合计最多 30 封。更换网站域名后要更新服务器上的 ALLOWED_ORIGINS。
 
-dist/studio.js 负责双语校验、阻止重复提交及处理发送结果。请求失败时会保留输入，并提供邮件草稿链接。直接以 file:// 打开单文件版或 dist/index.html 时，表单改为打开本机邮件应用，由填写人确认发送。使用 localhost 或线上站点才能测试自动转发。
+接口部署在服务器的 /opt/nomad403-studio/server：按 .env.example 填写 .env（权限 600），运行 `docker compose up -d --build`，再让 Caddy 把 /studio/enquiry 转发到 studio-mail:8080。更新时先 `git pull --ff-only`，再运行同一条命令。测试用 `cd server && python -m unittest`。
+
+dist/studio.js 负责双语校验、阻止重复提交及处理发送结果。请求失败时会保留输入，并提供邮件草稿链接。直接以 file:// 打开单文件版或 dist/index.html 时，表单改为打开本机邮件应用，由填写人确认发送。localhost 不在允许的来源里，自动发送只能在线上站点测试。
 
 ## 案例与素材
 

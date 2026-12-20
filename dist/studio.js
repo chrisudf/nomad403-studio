@@ -136,7 +136,7 @@ const fields = $$('.field input, .field textarea')
 const send = $('button[type=submit]')
 const feedback = $('.feedback')
 const offline = location.protocol === 'file:'
-const recipient = form.action.split('/').pop()
+const recipient = form.action.split(':').pop()
 let delivery = 'idle'
 
 function validateField(field) {
@@ -181,10 +181,9 @@ function renderEnquiry() {
     idle:offline ? t('Send the draft in your email app to complete your enquiry.','请在邮件应用中确认并发送草稿。') : '',
     sending:t('Submitting your enquiry…','正在提交咨询…'),
     sent:t('Thanks for getting in touch. We’ll reply by email.','感谢你的咨询，我们会通过邮件回复。'),
-    pending:t('Our form is waiting for activation, so please email us directly at','表单尚待激活，请直接发邮件至'),
     error:t('We couldn’t confirm delivery. You can email us directly at','暂时无法确认是否发送成功，可直接发邮件至')
   }[delivery]
-  if(delivery==='error' || delivery==='pending' || offline) {
+  if(delivery==='error' || offline) {
     const link=document.createElement('a')
     link.href=draftLink()
     link.textContent=recipient
@@ -212,26 +211,19 @@ form.addEventListener('submit',async event=>{
     location.href=draftLink()
     return
   }
-  const data=new FormData(form)
-  for(const field of fields) data.set(field.name,field.value.trim())
+  const data=Object.fromEntries(fields.map(field=>[field.name,field.value.trim()]))
   delivery='sending'
   renderEnquiry()
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),90000)
+  const timer=setTimeout(()=>controller.abort(),20000)
   try {
-    const response=await fetch('https://formsubmit.co/ajax/'+recipient,{
-      method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal
+    const response=await fetch(form.dataset.endpoint,{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:controller.signal
     })
     const result=await response.json()
-    // An unactivated form answers success:"false" ("needs Activation" / "will be actived"), so check this first.
-    if(response.ok && /activat|actived|confirm your email/i.test(result.message || '')) {
-      delivery='pending'
-    } else if(!response.ok || (result.success!==true && result.success!=='true')) {
-      throw new Error('Submission not accepted')
-    } else {
-      delivery='sent'
-      form.reset()
-    }
+    if(!response.ok || result.ok!==true) throw new Error('Submission not accepted')
+    delivery='sent'
+    form.reset()
   } catch {
     delivery='error'
   } finally {
