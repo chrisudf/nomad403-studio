@@ -181,7 +181,7 @@ function renderEnquiry() {
     idle:offline ? t('Send the draft in your email app to complete your enquiry.','请在邮件应用中确认并发送草稿。') : '',
     sending:t('Submitting your enquiry…','正在提交咨询…'),
     sent:t('Thanks for getting in touch. We’ll reply by email.','感谢你的咨询，我们会通过邮件回复。'),
-    pending:t('Your enquiry is queued while the studio confirms its inbox.','咨询已排队，等待工作室确认收件邮箱。'),
+    pending:t('Our form is waiting for activation, so please email us directly at','表单尚待激活，请直接发邮件至'),
     error:t('We couldn’t confirm delivery. You can email us directly at','暂时无法确认是否发送成功，可直接发邮件至')
   }[delivery]
   if(delivery==='error' || delivery==='pending' || offline) {
@@ -217,15 +217,17 @@ form.addEventListener('submit',async event=>{
   delivery='sending'
   renderEnquiry()
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),60000)
+  const timer=setTimeout(()=>controller.abort(),90000)
   try {
     const response=await fetch('https://formsubmit.co/ajax/'+recipient,{
       method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal
     })
     const result=await response.json()
-    if(!response.ok || (result.success!==true && result.success!=='true')) throw new Error('Submission not accepted')
-    if(/activat|confirm your email/i.test(result.message || '')) {
+    // An unactivated form answers success:"false" ("needs Activation" / "will be actived"), so check this first.
+    if(response.ok && /needs activation|activate form|will be activ|confirm your email/i.test(result.message || '')) {
       delivery='pending'
+    } else if(!response.ok || (result.success!==true && result.success!=='true')) {
+      throw new Error('Submission not accepted')
     } else {
       delivery='sent'
       form.reset()
