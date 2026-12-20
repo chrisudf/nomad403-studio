@@ -65,7 +65,6 @@ function showCase(i) {
         <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
         ${t('View live site','访问网站')}
       </a>
-      ${c.requiresLogin ? `<span>${t('Sign-in required','需要登录')}</span>` : ''}
     </div>` : ''
   $('article').innerHTML=`
     <p class="label">${t(...c.field)}</p>
@@ -111,7 +110,7 @@ addEventListener('resize',syncHeader)
 syncHeader()
 function language() {
   document.documentElement.lang=t('en','zh')
-  document.title=t('nomad403 — Independent Digital Studio','nomad403 — 独立数字设计与开发工作室')
+  document.title=t('nomad403 — Web, App & AI Studio in Brisbane','nomad403 — 布里斯班网站、应用与 AI 工作室')
   $$('[data-zh]').forEach(el => {
     el.dataset.en ??= el.innerHTML
     el.innerHTML=t(el.dataset.en,el.dataset.zh)
