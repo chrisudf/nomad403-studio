@@ -110,7 +110,6 @@ article .label{letter-spacing:.055em}
 .case-live{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;margin:-.35rem 0 2rem}
 .case-live a{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 1.2rem;border:1px solid #67676b;border-radius:100px;font-size:.96rem;font-weight:500;transition:background .2s,color .2s}
 .case-live .icon{width:18px;height:18px}
-.case-live span{color:var(--muted);font-size:.88rem}
 .case-live a:is(:hover,:focus-visible){background:#f7f7f7;color:#101010}
 figcaption{font-size:.95rem;margin:1rem 0 1.6rem}
 article img{width:100%;border-radius:5px}

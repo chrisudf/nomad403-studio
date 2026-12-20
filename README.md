@@ -26,13 +26,13 @@ dist/studio.js 负责双语校验、阻止重复提交及处理发送结果。�
 - AislePing 对应 price-cart-extension。
 - Tax Workpaper 对应 tax-workpaper。
 - Rate Review 对应 rate-review-demo。
-- Blackwall 对应 cheng-portfolio。
+- Portfolio 3D 对应 cheng-portfolio（代码和素材文件名仍用 blackwall）。
 
-在 dist/work.js 中为已上线的项目填写 liveUrl，详情页就会显示「访问网站」按钮，在新标签页打开产品。需要登录的项目另设 requiresLogin 为 true。当前已配置 SEC File Breakdown（需要登录）、Rate Review 和 Blackwall。
+在 dist/work.js 中为已上线的项目填写 liveUrl，详情页就会显示「访问网站」按钮，在新标签页打开产品。需要登录的产品不填，只展示截图。当前已配置 Rate Review 和 Portfolio 3D。
 
 ## 截图来源
 
-- TickerWing、Watchlist Scanner 与 Blackwall 沿用原作品集的应用截图、报告和场景渲染。
+- TickerWing、Watchlist Scanner 与 Portfolio 3D 沿用原作品集的应用截图、报告和场景渲染。
 - SEC File Breakdown 的 scan-pe 是原作品集在本地后端运行 watchlist.html 的截图。线上自选页需要认证，本次未使用线上账户。filing-browser 的中文版截自 sec-filing-downloader 的原版 static/index.html，英文版在本地翻译该页面的可见文案后截图，仅用于作品集展示。
 - AislePing 使用原作品集中真实扩展运行时的比价清单和浮层截图。浮层只保留插件的比价与目标价区域，原始商品为测试数据。
 - 原作品集的英文版自选、移动和插件截图为展示翻译。Tax Workpaper 与 Rate Review 使用各自产品原生双语界面。
