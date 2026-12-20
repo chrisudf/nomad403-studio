@@ -224,7 +224,7 @@ form.addEventListener('submit',async event=>{
     })
     const result=await response.json()
     // An unactivated form answers success:"false" ("needs Activation" / "will be actived"), so check this first.
-    if(response.ok && /needs activation|activate form|will be activ|confirm your email/i.test(result.message || '')) {
+    if(response.ok && /activat|actived|confirm your email/i.test(result.message || '')) {
       delivery='pending'
     } else if(!response.ok || (result.success!==true && result.success!=='true')) {
       throw new Error('Submission not accepted')
