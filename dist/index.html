@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="nomad403 is an independent digital studio in Brisbane. We design websites and apps, build custom AI tools and automate everyday workflows.">
+  <title>nomad403 — Independent Digital Studio</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="image" href="assets/flight.webp">
+  <link rel="stylesheet" href="studio.css?v=6">
+  <script defer src="covers.js?v=5"></script>
+  <script defer src="work.js?v=5"></script>
+  <script defer src="studio.js?v=7"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="wordmark" viewBox="0 0 642 100" fill="currentColor" fill-rule="evenodd">
+      <path d="M1 98V29H18V38Q25 27 41 27C59 27 67 39 67 57V98H49V60C49 48 44 43 35 43 25 43 19 50 19 61V98Z"/>
+      <path id="o" d="M111 27a36.5 36.5 0 1 0 0 73 36.5 36.5 0 1 0 0-73M111 43a18.8 20.5 0 1 0 0 41 18.8 20.5 0 1 0 0-41"/>
+      <path d="M155 98V29H172V37Q179 27 193 27Q208 27 214 39Q222 27 238 27C255 27 264 38 264 56V98H246V59Q246 43 233 43Q218 43 218 60V98H201V59Q201 43 188 43Q173 43 173 60V98Z"/>
+      <path d="M324 29H342V98H324V89C319 96 311 100 301 100C282 100 270 84 270 64S283 27 302 27Q316 27 324 38ZM306 43a18.5 20.5 0 1 0 0 41 18.5 20.5 0 1 0 0-41"/>
+      <path d="M403 2H421V98H403V89C398 96 390 100 380 100C361 100 349 84 349 64S362 27 381 27Q395 27 403 38ZM385 43a18.5 20.5 0 1 0 0 41 18.5 20.5 0 1 0 0-41"/>
+      <g fill="var(--digits,currentColor)" transform="translate(426 0) scale(.93 1)">
+        <path d="M0 78V63L46 5H65V62H78V78H65V98H46V78ZM20 62H46V29Z"/>
+        <path d="M119 3C145 3 158 23 158 51S145 100 119 100 80 79 80 51 93 3 119 3ZM119 20C105 20 100 34 100 51S105 83 119 83 138 69 138 51 133 20 119 20Z"/>
+        <path d="M161 30Q165 3 196 3C216 3 229 14 229 29Q229 44 216 50Q232 55 232 72C232 90 216 100 196 100Q165 100 160 72L180 69Q183 84 196 84Q212 84 212 71Q212 58 194 58H187V43H194Q209 43 209 31Q209 19 196 19Q184 19 181 33Z"/>
+      </g>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.8" ry="10"/><path d="M2 12H22"/></symbol>
+    <symbol id="grid" viewBox="0 0 18 18" fill="currentColor"><rect width="7.4" height="7.4" rx="1.25"/><rect x="10.6" width="7.4" height="7.4" rx="1.25"/><rect y="10.6" width="7.4" height="7.4" rx="1.25"/><rect x="10.6" y="10.6" width="7.4" height="7.4" rx="1.25"/></symbol>
+  </svg>
+  <header>
+    <a href="#home" class="identity" aria-label="nomad403"><svg aria-hidden="true" viewBox="0 0 642 100"><use href="#wordmark"/></svg></a>
+    <nav id="nav"><a href="#work" data-zh="作品">Work</a><a href="#services" data-zh="服务">Services</a><a href="#studio" data-zh="工作室">Studio</a></nav>
+    <div class="tools">
+      <button class="lang" aria-label="Switch to Chinese"><span lang="en">EN</span><i>/</i><span lang="zh">中</span></button>
+      <a href="#contact" class="talk" data-zh="联系我们">Let’s talk</a>
+      <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="art" aria-hidden="true"><img src="assets/flight.webp" fetchpriority="high" alt=""></div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="intro">
+        <p class="label" data-zh="独立数字设计与开发工作室">Independent digital studio</p>
+        <h1 aria-label="nomad403"><svg aria-hidden="true" viewBox="0 0 642 100"><use href="#wordmark"/></svg></h1>
+        <p class="lead"><span data-zh="我们设计网站与应用，定制 AI 工具，">We build websites, apps and AI tools</span><br><span data-zh="让重复的工作流程自动运转。">and automate everyday workflows.</span></p>
+        <a class="primary" href="#work"><svg aria-hidden="true"><use href="#grid"/></svg><span data-zh="精选作品">View work</span></a>
+      </div>
+      <div class="instrument">
+        <div class="place"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span data-zh="布里斯班">Brisbane, AU</span><b>/</b><time></time></div>
+        <a class="scroll" href="#work"><i></i><span data-zh="向下探索">Scroll to explore</span></a>
+      </div>
+    </section>
+    <section id="work" class="block">
+      <h2 class="heading" data-zh="精选作品">Selected work</h2>
+      <div class="projects"></div>
+    </section>
+    <section id="services" class="block split">
+      <h2 data-zh="服务">Services</h2>
+      <div class="service-list">
+        <details open>
+          <summary data-zh="品牌网站与交互体验">Websites &amp; interactive experiences</summary>
+          <p data-zh="我们设计品牌官网、产品发布页和交互演示，让访客看懂你的产品、亲手体验关键功能，随时可以预约演示或发起咨询。">We design brand websites, launch pages and interactive demos that let visitors see how your product works, try its key features and book a demo.</p>
+        </details>
+        <details>
+          <summary data-zh="移动应用">Mobile apps</summary>
+          <p data-zh="我们把客户经常要办的事做成随手可用的移动应用。客户可以自己预约服务、跟踪订单进度，在需要时收到提醒。">We build apps that let customers book a service, track an order or get a timely reminder without having to call your team.</p>
+        </details>
+        <details>
+          <summary data-zh="定制 AI 工具">Custom AI tools</summary>
+          <p data-zh="我们用你的业务资料搭建 AI 助手。团队可以直接提问，查看答案对应的原文，也可以让助手整理长文档、起草客户回复，再由同事审核。">We build AI assistants that answer questions from your documents and link back to the source. They can also summarise long files and draft customer replies for your team to review.</p>
+        </details>
+        <details>
+          <summary data-zh="工作流自动化">Workflow automation</summary>
+          <p data-zh="我们把表单、邮箱和业务系统连起来。比如收到新咨询后，系统会自动建档、分配负责人，并在跟进到期时发出提醒。">We connect the tools you already use. When a new enquiry arrives, a workflow can create a customer record, assign it to the right person and remind them when it’s time to follow up.</p>
+        </details>
+      </div>
+    </section>
+    <section id="studio" class="block split">
+      <h2 data-zh="工作室">Studio</h2>
+      <div>
+        <p class="statement" data-zh="nomad403 是一家位于布里斯班的独立工作室。我们帮你把新产品推向市场，也帮团队简化日常运营。">We’re an independent studio in Brisbane. We help you launch digital products and simplify the work behind them.</p>
+        <p class="body" data-zh="你可以带着一个初步的产品想法来，也可以告诉我们，团队每周在哪件事上最费时间。我们会和你一起梳理需求，做出能试用的原型，再根据实际使用反馈打磨到上线。">Bring us a product idea or a task that takes up too much of your week. We’ll build a prototype you can try, refine it with the people who’ll use it and stay with you through launch.</p>
+      </div>
+    </section>
+    <section id="contact" class="block split" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <p class="label" data-zh="联系我们">Contact</p>
+        <h2 id="contact-title" data-zh="聊聊你的项目<span>。</span>">Let’s talk<span>.</span></h2>
+        <p class="body" data-zh="说说你想做的产品，或是想改善的工作流程。我们会通过邮件回复你。">Tell us what you’d like to build or improve. We’ll reply by email.</p>
+      </div>
+      <form id="enquiry-form" method="post" action="https://formsubmit.co/chengqiu03@gmail.com" aria-labelledby="contact-title">
+        <input type="hidden" name="_subject" value="nomad403 · New project enquiry">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="field wide">
+          <label for="contact-name" data-zh="姓名">Name</label>
+          <input id="contact-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+          <span id="name-error" class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="contact-email" data-zh="邮箱">Email</label>
+          <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
+          <span id="email-error" class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="contact-phone"><span data-zh="电话">Phone</span> <span class="optional" data-zh="（选填）">(optional)</span></label>
+          <input id="contact-phone" type="tel" name="phone" autocomplete="tel" maxlength="40" aria-describedby="phone-error">
+          <span id="phone-error" class="field-error"></span>
+        </div>
+        <div class="field wide">
+          <label for="contact-enquiry" data-zh="咨询内容">Enquiry</label>
+          <textarea id="contact-enquiry" name="enquiry" rows="4" required maxlength="5000" aria-describedby="enquiry-error"></textarea>
+          <span id="enquiry-error" class="field-error"></span>
+        </div>
+        <div class="send-row wide">
+          <button type="submit" class="primary">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            <span data-zh="发送咨询">Send enquiry</span>
+          </button>
+          <p class="form-notice"><a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> <span data-zh="负责转发邮件，并保留提交记录 30 天。">forwards your enquiry and keeps a copy for 30 days.</span></p>
+        </div>
+        <p class="feedback wide" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+  </main>
+  <footer><span>© 2026 nomad403</span><a href="#home" data-zh="回到顶部">Back to top</a></footer>
+  <dialog aria-labelledby="case-title">
+    <div class="bar"><button class="close" autofocus><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg><span data-zh="关闭">Close</span></button></div>
+    <article></article>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="photo-title">
+    <div class="bar">
+      <button id="zoom" type="button"></button>
+      <button class="close" id="exit-viewer" type="button" autofocus><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 5L19 19M5 19L19 5"/></svg><span data-zh="返回详情">Back to project</span></button>
+    </div>
+    <div class="image-scroll" tabindex="0"><img alt=""></div>
+    <p id="photo-title"></p>
+  </dialog>
+</body>
+</html>
