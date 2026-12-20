@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="studio.css?v=6">
   <script defer src="covers.js?v=5"></script>
   <script defer src="work.js?v=5"></script>
-  <script defer src="studio.js?v=8"></script>
+  <script defer src="studio.js?v=9"></script>
 </head>
 <body>
   <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -92,7 +92,7 @@
         <h2 id="contact-title" data-zh="聊聊你的项目<span>。</span>">Let’s talk<span>.</span></h2>
         <p class="body" data-zh="说说你想做的产品，或是想改善的工作流程。我们会通过邮件回复你。">Tell us what you’d like to build or improve. We’ll reply by email.</p>
       </div>
-      <form id="enquiry-form" method="post" action="https://formsubmit.co/chengqiu03@gmail.com" aria-labelledby="contact-title">
+      <form id="enquiry-form" method="post" enctype="text/plain" action="mailto:chengqiu03@gmail.com" data-endpoint="https://cgt.nomad403.cc/studio/enquiry" aria-labelledby="contact-title">
         <input type="hidden" name="_subject" value="nomad403 · New project enquiry">
         <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field wide">
@@ -120,7 +120,7 @@
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
             <span data-zh="发送咨询">Send enquiry</span>
           </button>
-          <p class="form-notice"><a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a> <span data-zh="负责转发邮件，并保留提交记录 30 天。">forwards your enquiry and keeps a copy for 30 days.</span></p>
+          <p class="form-notice" data-zh="你的信息会通过邮件服务 Resend 发给我们，仅用于回复咨询。">Your details reach us by email through Resend. We only use them to reply.</p>
         </div>
         <p class="feedback wide" role="status" aria-live="polite" aria-atomic="true"></p>
       </form>
