@@ -24,8 +24,8 @@ const cases = [
   {
     name:'AislePing', id:'aisle', field:['Browser extension','浏览器扩展'],
     line:['Compares Coles and Woolworths on the product page','在商品页比较 Coles 和 Woolworths 的价格'],
-    summary:['Open a product at Coles and AislePing finds the same barcode at Woolworths, then shows both prices on the page. Multi-buy deals are worked out per item. Shoppers can save a target price and get an alert when it’s reached.',
-      '打开 Coles 的商品页，AislePing 会用条形码找到 Woolworths 的同款商品，把两边的价格一起显示出来。多件优惠会折算成每件的价格。也可以设定目标价，到价时收到提醒。'],
+    summary:['Open a product at Coles and AislePing finds the same barcode at Woolworths, then shows both prices on the page. On Woolworths pages it shows the Coles price you last saw. Multi-buy deals are worked out per item. Shoppers can save a target price and get an alert when it’s reached.',
+      '打开 Coles 的商品页，AislePing 会用条形码找到 Woolworths 的同款商品，把两边的价格一起显示出来；在 Woolworths 的商品页，则显示你上次看到的 Coles 价格。多件优惠会折算成每件的价格。也可以设定目标价，到价时收到提醒。'],
     shots:[['cart-panel','Product page overlay showing the price for one item and the multi-buy offer','商品页上的比价浮层，同时展示单买价格和多件优惠'],
       ['cart-list','Saved items with price targets, paused alerts and stale prices','清单里的目标价、已暂停的提醒和过期价格']],
     note:['Captured from the extension with test products. Interface shown in English translation.','截自运行中的浏览器扩展，商品与价格使用测试数据。']
