@@ -64,6 +64,7 @@ footer{justify-content:space-between}
 .phones>img+img{transform:rotate(-13deg) translateY(3%)}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:1rem;font-size:clamp(1.25rem,1.8vw,2.6rem);letter-spacing:-.035em}
 .meta small{color:var(--muted);font-size:.96rem;letter-spacing:0}
+.tagline{display:block;margin-top:.45rem;color:var(--muted);font-size:clamp(1rem,1.15vw,1.35rem);line-height:1.5}
 .split{display:grid;grid-template-columns:42% 1fr}
 details{border-bottom:1px solid var(--line);padding:1.8rem 0}
 details:first-child{padding-top:0}

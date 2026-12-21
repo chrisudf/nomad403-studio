@@ -24,6 +24,7 @@ function renderProjects(){
     <button class="project" aria-haspopup="dialog" data-id="${c.id}">
       <span class="cover ${c.id==='wing'?'phones':''}" aria-hidden="true">${cover(c)}</span>
       <span class="meta">${c.name}<small>${t(...c.field)}</small></span>
+      <span class="tagline">${t(...c.line)}</span>
     </button>`).join('')
   $$('.project').forEach((btn,i)=>btn.onclick=()=>showCase(i))
 }
