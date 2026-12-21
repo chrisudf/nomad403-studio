@@ -6,7 +6,7 @@ try { zh = localStorage.getItem('nomad403-language') === 'zh' } catch {}
 const t = (en,cn) => zh ? cn : en
 const resource = path => path
 const artFile = name => resource('assets/'+name+'.webp')
-const shot = name => artFile('shots/'+name+t('-en','-zh'))
+const shot = (name,ui) => artFile('shots/'+name+(ui ? '-'+ui : t('-en','-zh')))
 function cover(c){
   switch(c.id){
     case 'wing':
@@ -49,7 +49,7 @@ function showCase(i) {
   current = i
   const c=cases[i], next=(i+1)%cases.length
   function figure([name,en,cn]){
-    const src=c.id==='blackwall' ? artFile(name) : shot(name)
+    const src=c.id==='blackwall' ? artFile(name) : shot(name,c.ui)
     const caption=t(en,cn)
     return `<figure class="${name}">
       <button class="photo" aria-label="${t('Enlarge','放大')} · ${caption}" aria-haspopup="dialog">

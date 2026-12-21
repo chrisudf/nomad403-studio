@@ -23,12 +23,14 @@ dist/studio.js 负责双语校验、阻止重复提交及处理发送结果。�
 
 - TickerWing 对应 tickerwing，详情含 watchlist-scanner 的配套报告。
 - SEC File Breakdown 对应 sec-filing-downloader 的财报与估值报告流程。
+- AI Product Copilot 对应 ai-product-copilot（私有仓库）。
+- IBKR Tax Report 对应 ibkr-tax-report。
 - AislePing 对应 price-cart-extension。
 - Tax Workpaper 对应 tax-workpaper。
 - Rate Review 对应 rate-review-demo。
 - Portfolio 3D 对应 cheng-portfolio（代码和素材文件名仍用 blackwall）。
 
-在 dist/work.js 中为已上线的项目填写 liveUrl，详情页就会显示「访问网站」按钮，在新标签页打开产品。需要登录的产品不填，只展示截图。当前已配置 Rate Review 和 Portfolio 3D。
+在 dist/work.js 中为已上线的项目填写 liveUrl，详情页就会显示「访问网站」按钮，在新标签页打开产品。需要登录的产品不填，只展示截图。当前已配置 IBKR Tax Report、Rate Review 和 Portfolio 3D。产品只有英文界面时写 ui:'en'，中英文页面共用 -en 截图。
 
 ## 截图来源
 
@@ -38,6 +40,8 @@ dist/studio.js 负责双语校验、阻止重复提交及处理发送结果。�
 - 原作品集的英文版自选、移动和插件截图为展示翻译。Tax Workpaper 与 Rate Review 使用各自产品原生双语界面。
 - Tax Workpaper 从 2026-12-16 的本地产品录屏提取，中文为 05、06 段第 6 秒，英文为 07 段第 26、38 秒。仅取界面区域。录屏采用虚构的测试资料。
 - Rate Review 在 https://chrisudf.github.io/rate-review/ 截取单笔贷款表单与结果表，使用页面默认贷款和 2026-12-18 的产品利率快照。
+- AI Product Copilot 的两张图裁自该仓库 docs/screenshots，来自 Shopify 测试店铺的示例商品。
+- IBKR Tax Report 于 2026-12-22 在 https://cgt.nomad403.cc 点「Try with sample data」后截取，账户为虚构。
 - 图片存于 dist/assets/shots，所有详情在本地展示。网站不调用产品后台。
 
 运行 node offline.mjs 可在项目上级目录生成单文件 nomad403.html。

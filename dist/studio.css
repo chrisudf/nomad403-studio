@@ -55,7 +55,7 @@ footer{justify-content:space-between}
 .heading{margin-bottom:clamp(35px,5vw,88px)}
 .body,details p,footer,.case-desc,figcaption{color:var(--muted)}
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,90px) 2.4vw}
-.project{text-align:left;min-width:0}
+.project{text-align:left;min-width:0;align-self:start}
 .cover{display:block;overflow:hidden;aspect-ratio:1.94;background:#191919;position:relative;border-radius:6px}
 .cover>img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.75,.2,1)}
 .cover .mesh{position:absolute;inset:0;opacity:0;transition:opacity .5s}

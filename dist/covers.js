@@ -87,5 +87,47 @@ function projectArt(kind) {
       <text x="500" y="437" font-family="monospace" font-size="26" letter-spacing="5" fill="#9cf6ff">${t('HOME LOAN','住房贷款')}</text>
     </g>
   `)
+  if(kind==='copilot') return scene('#a62a68','#230a1a',`
+    <defs>
+      <linearGradient id="tag" x2=".5" y2="1"><stop stop-color="#fff6fa"/><stop offset="1" stop-color="#ffb3d1"/></linearGradient>
+      <linearGradient id="spark" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ff7fb4"/></linearGradient>
+    </defs>
+    <g transform="rotate(-8 330 280)">
+      <path d="M150 148L236 74Q250 62 268 62H470Q492 62 492 84V500Q492 522 470 522H172Q150 522 150 500Z" fill="#5c1439" transform="translate(16 18)" opacity=".7"/>
+      <path d="M150 148L236 74Q250 62 268 62H470Q492 62 492 84V500Q492 522 470 522H172Q150 522 150 500Z" fill="url(#tag)"/>
+      <circle cx="254" cy="130" r="19" fill="#5c1439"/>
+      <path d="M254 130Q190 20 60 40" fill="none" stroke="#ffd3e5" stroke-width="5"/>
+      <g fill="none" stroke="#a62a68" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M242 262H400L416 440H226Z"/><path d="M282 292V244Q282 202 321 202T360 244V292"/>
+      </g>
+    </g>
+    <g>
+      <rect x="560" y="116" width="350" height="284" rx="22" fill="#2b0c1f" stroke="#ff9cc6" stroke-width="3"/>
+      <rect x="594" y="154" width="176" height="20" rx="6" fill="#fff"/>
+      ${repeat(5,i=>`<rect x="594" y="${204+i*31}" width="${[280,262,284,238,132][i]}" height="11" rx="4" fill="#ffb3d1" opacity="${i===4?1:.55}"/>`)}
+      <path d="M740 318V346" stroke="#fff" stroke-width="5"/>
+    </g>
+    <path d="M900 52Q908 108 964 116 908 124 900 180 892 124 836 116 892 108 900 52Z" fill="url(#spark)"/>
+    <path d="M820 44Q824 68 848 72 824 76 820 100 816 76 792 72 816 68 820 44Z" fill="#ffc1da"/>
+  `)
+  if(kind==='cgt') return scene('#0d6f68','#04191a',`
+    <defs>
+      <linearGradient id="ledger" x2=".3" y2="1"><stop stop-color="#f7fffc"/><stop offset="1" stop-color="#a5dccd"/></linearGradient>
+    </defs>
+    <g transform="rotate(6 640 280)">
+      <rect x="452" y="72" width="412" height="520" rx="14" fill="#06302f" opacity=".7" transform="translate(16 18)"/>
+      <rect x="452" y="72" width="412" height="520" rx="14" fill="url(#ledger)"/>
+      <text x="488" y="146" font-size="52" font-weight="700" letter-spacing="-2" fill="#0a3b38">CGT</text>
+      <path d="M488 174H828" stroke="#0a3b38" stroke-width="4"/>
+      ${repeat(7,i=>`<rect x="488" y="${204+i*42}" width="${[128,96,142,110,88,134,102][i]}" height="12" rx="4" fill="#0a3b38" opacity=".5"/><rect x="${[716,738,704,728,748,712,734][i]}" y="${204+i*42}" width="${[112,90,124,100,80,116,94][i]}" height="12" rx="4" fill="${i===1||i===4?'#e2533f':'#0c8a74'}"/>`)}
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M96 392L176 312 238 350 330 214 408 262" stroke="#04191a" stroke-width="26" opacity=".45"/>
+      <path d="M96 392L176 312 238 350 330 214 408 262" stroke="#7dffdc" stroke-width="11" stroke-linejoin="round"/>
+    </g>
+    ${[[176,312],[330,214]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="#04191a" stroke="#fff" stroke-width="7"/>`).join('')}
+    <path d="M176 340V440H330V242" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+    <text x="96" y="150" font-family="monospace" font-size="40" letter-spacing="2" fill="#b9fff0">USD → AUD</text>
+  `)
   throw new Error('Unknown project illustration: '+kind)
 }
