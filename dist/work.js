@@ -1,5 +1,5 @@
 // A screenshot is [asset stem, English caption, Chinese caption].
-// Localised screen pairs use -en and -zh. Single-language originals retain their native UI.
+// Localised screen pairs use -en and -zh. Products with an English-only interface set ui:'en' and use the -en file for both languages.
 const cases = [
   {
     name:'TickerWing', id:'wing', field:['Mobile app','移动应用'],
@@ -20,6 +20,25 @@ const cases = [
     shots:[['scan-pe','Watchlist with historical P/E percentiles and forward estimates','自选股的历史市盈率分位和前瞻预期'],
       ['filing-browser','Select quarterly and annual filings or generate the three-scenario workbook','选择季度和年度报告，或生成三情景估值工作簿']],
     note:['Interface shown in English translation.','']
+  },
+  {
+    name:'AI Product Copilot', id:'copilot', ui:'en', field:['Shopify app','Shopify 应用'],
+    line:['Drafts product copy for Shopify stores','为 Shopify 店铺起草商品文案'],
+    summary:['Pick a product and AI drafts its description, search listing and Meta ads from the details already in the store. Store owners can draft many products at once and edit anything before using it. Nothing changes in the store until they apply a draft, and the original description can be restored.',
+      '选一件商品，AI 会根据店里已有的信息，起草商品描述、搜索结果里的标题和简介，以及 Meta 广告文案。店主可以批量生成，也可以先修改再使用。点击应用之前，店铺内容不会变；应用之后也能恢复原来的描述。'],
+    shots:[['copilot-draft','A draft with the description, search listing and ad copy, next to the product facts it used','一份草稿，包含商品描述、搜索标题和广告文案，右侧是所依据的商品信息'],
+      ['copilot-bulk','Several products drafted in one batch, ready for review','一次为多件商品生成草稿，等待逐一审核']],
+    note:['Captured in a Shopify test store with sample products.','截自 Shopify 测试店铺，商品为示例数据。产品界面为英文。']
+  },
+  {
+    name:'IBKR Tax Report', id:'cgt', ui:'en', field:['Tax reporting tool','税务报表工具'],
+    liveUrl:'https://cgt.nomad403.cc/',
+    line:['Capital gains working papers from IBKR statements','用盈透证券账单生成资本利得税底稿'],
+    summary:['For Australian investors, SMSF trustees and their accountants. Upload the CSV statements from Interactive Brokers to get a working paper in PDF and CSV. It matches each sale to its purchase, converts amounts at Reserve Bank daily rates and checks the result against the broker’s own figures. A registered tax agent should review it before lodging.',
+      '适合澳洲投资者、自管养老金（SMSF）受托人和他们的会计。上传盈透证券的 CSV 账单，就能得到 PDF 和 CSV 格式的底稿。工具会把每笔卖出和对应的买入配对，按澳洲央行每日汇率换算，再和券商自己的数字核对。申报前应由注册税务代理复核。'],
+    shots:[['cgt-summary','Net capital gain and the figures behind it, with files to download','净资本利得和各项构成，可下载完整文件'],
+      ['cgt-recon','Reconciliation against the broker’s figures, with every closed parcel listed','与券商数据的核对结果，并列出每一笔已平仓交易']],
+    note:['Captured with the built-in sample account, which is fictional.','使用产品自带的虚构示例账户截图。产品界面为英文。']
   },
   {
     name:'AislePing', id:'aisle', field:['Browser extension','浏览器扩展'],
