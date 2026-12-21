@@ -4,7 +4,7 @@
 
 - dist/index.html 包含页面结构、SVG 字标、介绍、服务和咨询表单。英文原文与 data-zh 属性分别控制两种语言的内容。
 - dist/studio.css 控制字体、颜色、动效和响应式布局。
-- dist/work.js 的 cases 控制作品顺序和双语案例，所有项目均展示真实截图，支持点击放大、查看原始尺寸和按 Esc 返回。dist/covers.js 绘制新封面。dist/studio.js 负责切换语言、渲染列表和打开详情。系统开启减少动态效果时禁用跟随与粒子。
+- dist/work.js 的 cases 控制作品顺序和双语案例：line 是首页卡片上的一句话说明，summary 是详情页介绍。所有项目均展示真实截图，支持点击放大、查看原始尺寸和按 Esc 返回。dist/covers.js 绘制新封面。dist/studio.js 负责切换语言、渲染列表和打开详情。系统开启减少动态效果时禁用跟随与粒子。
 - dist/assets 包含蜂鸟标志、AI 生成的蜂鸟主视觉和 Cheng Qiu 个人作品集中的双语项目素材。
 
 ## 咨询表单
