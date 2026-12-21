@@ -11,7 +11,7 @@
 
 姓名、邮箱和咨询内容必填，电话选填。dist/index.html 中 enquiry-form 的 data-endpoint 是收件接口，action 里的 mailto 地址用于备用邮件链接。访客填写的邮箱用作回复地址。
 
-接口代码在 server/app.py，只用 Python 标准库，通过 Resend 发信，不保存也不记录咨询内容。它只接受 ALLOWED_ORIGINS 里的网站，每个 IP 每小时最多 5 次，每天合计最多 30 封。更换网站域名后要更新服务器上的 ALLOWED_ORIGINS。
+接口代码在 server/app.py，只用 Python 标准库，通过 Resend 发信，不保存也不记录咨询内容。它只接受 ALLOWED_ORIGINS 里的网站（目前是 nomad403.cc、www.nomad403.cc 和 GitHub Pages 地址），每个 IP 每小时最多 5 次，每天合计最多 30 封。更换网站域名后要更新服务器上的 ALLOWED_ORIGINS。
 
 接口部署在服务器的 /opt/nomad403-studio/server：按 .env.example 填写 .env（权限 600），运行 `docker compose up -d --build`，再让 Caddy 把 /studio/enquiry 转发到 studio-mail:8080。更新时先 `git pull --ff-only`，再运行同一条命令。测试用 `cd server && python -m unittest`。
 
@@ -45,3 +45,5 @@ dist/studio.js 负责双语校验、阻止重复提交及处理发送结果。�
 ## 部署
 
 推送到 main 后，`.github/workflows/pages.yml` 会检查脚本和素材，再把 dist 发布到 GitHub Pages：https://chrisudf.github.io/nomad403-studio/
+
+正式网址是 https://nomad403.cc （www 跳转到根域名）。根域名的 DNS 仍指向服务器，由服务器上的 Caddy 转发 GitHub Pages 的内容，所以合并后两个网址同时更新。不要把 DNS 改指 GitHub：服务器上的其他服务也在用这个域名的证书。
