@@ -3,67 +3,67 @@
 const cases = [
   {
     name:'TickerWing', id:'wing', field:['Mobile app','移动应用'],
-    line:['Prices, valuations and filings for the stocks you follow','在一处查看自选股的行情、估值和公告'],
-    summary:['TickerWing puts prices, valuation ranges and company filings into one watchlist, so you don’t have to check them in separate places. Every price and risk check shows when it was last updated.',
-      'TickerWing 把行情、估值区间和公司公告放进一张自选列表，不用在几个地方来回查。每个报价和每次风险检查都标明更新时间。'],
+    line:['Stock prices, valuation ranges and risk alerts.','自选股行情、估值区间与风险提醒。'],
+    summary:['Check the price and valuation range for each stock, then open the latest filing if something looks off. Each quote and risk check has its own timestamp.',
+      '自选股的现价、估值区间和风险提示放在一起，报价和风险检查分别标明更新时间。看到异常，可以直接点开公司公告核实。'],
     shots:[['wing-list','Live prices and risk flags','自选股行情与风险提示'],['wing-detail','Price history and valuation range','历史走势和估值区间']],
-    more:['Watchlist Scanner checks the same companies after the market opens and before it closes. It sends an email report with the most important changes first.',
-      '配套的 Watchlist Scanner 在开盘后和收盘前检查同一组公司，用邮件发出简报，重要的变化排在前面。'],
+    more:['Watchlist Scanner emails you after the market opens and again before it closes. The most important changes appear at the top.',
+      '开盘后和收盘前，Watchlist Scanner 各发一封邮件，把自选股里值得留意的变化排在最前面。'],
     report:['scan-table','Closing report from Watchlist Scanner','Watchlist Scanner 收盘简报'],
-    note:['Interface shown in English translation.','']
+    note:['Translated from Chinese for this portfolio.','']
   },
   {
-    name:'SEC File Breakdown', id:'filing', field:['AI tooling','AI 工具'],
-    line:['Valuation workbooks with a source for each AI assumption','AI 假设都有财报出处的估值工作簿'],
-    summary:['This tool shows where a US company’s valuation sits in its own history and builds an Excel workbook with bear, base and bull scenarios. AI suggests the assumptions and cites the filing behind each one. The calculations run in ordinary code, and every scenario can be edited.',
-      '这个工具显示美股公司当前估值在自身历史中的位置，并生成包含悲观、基准、乐观三种情景的 Excel 工作簿。AI 只负责提出假设，并为每项假设注明财报出处；数字由程序计算，三种情景都可以修改。'],
-    shots:[['scan-pe','Watchlist with historical P/E percentiles and forward estimates','自选股的历史市盈率分位和前瞻预期'],
-      ['filing-browser','Select quarterly and annual filings or generate the three-scenario workbook','选择季度和年度报告，或生成三情景估值工作簿']],
-    note:['Interface shown in English translation.','']
+    name:'SEC File Breakdown', id:'filing', field:['AI tools','AI 工具'],
+    line:['SEC filing analysis and Excel valuation models.','SEC 财报分析与 Excel 估值模型。'],
+    summary:['Compare a company’s P/E with previous years, then open three valuation scenarios in Excel. Each assumption suggested by AI cites a filing, so you can check the source and see what changes when you adjust an input.',
+      '先看市盈率和往年比是高是低，再打开 Excel，比较悲观、基准和乐观三种估值。AI 提出的每项假设都标了财报出处，核对后可以自己改参数，看结果差多少。'],
+    shots:[['scan-pe','Watchlist with historical P/E percentiles and forward estimates','自选股的历史市盈率分位和预期市盈率'],
+      ['filing-browser','Select quarterly and annual filings or generate the three-scenario workbook','下载季报、年报，或生成三套估值方案']],
+    note:['Translated from Chinese for this portfolio.','']
   },
   {
     name:'AI Product Copilot', id:'copilot', ui:'en', field:['Shopify app','Shopify 应用'],
-    line:['Drafts product copy for Shopify stores','为 Shopify 店铺起草商品文案'],
-    summary:['Pick a product and AI drafts its description, search listing and Meta ads from the details already in the store. Store owners can draft many products at once and edit anything before using it. Nothing changes in the store until they apply a draft, and the original description can be restored.',
-      '选一件商品，AI 会根据店里已有的信息，起草商品描述、搜索结果里的标题和简介，以及 Meta 广告文案。店主可以批量生成，也可以先修改再使用。点击应用之前，店铺内容不会变；应用之后也能恢复原来的描述。'],
-    shots:[['copilot-draft','A draft with the description, search listing and ad copy, next to the product facts it used','一份草稿，包含商品描述、搜索标题和广告文案，右侧是所依据的商品信息'],
-      ['copilot-bulk','Several products drafted in one batch, ready for review','一次为多件商品生成草稿，等待逐一审核']],
+    line:['Bulk drafts for Shopify listings and Meta ads.','批量生成 Shopify 商品描述与 Meta 广告草稿。'],
+    summary:['Select products in Shopify to draft descriptions, search listings and Meta ads in one go. You can check the drafts against the product details before applying them and restore the original descriptions later.',
+      '在 Shopify 选好商品，商品介绍、搜索标题和摘要、Meta 广告文案就都有了初稿。你可以对照商品资料逐条修改，确认后才更新店铺。原来的描述也能恢复。'],
+    shots:[['copilot-draft','Product copy and ad drafts alongside the source details','左侧是商品文案和广告草稿，右侧是原始商品资料'],
+      ['copilot-bulk','A batch of product drafts ready for review','同一批商品的待审草稿']],
     note:['Captured in a Shopify test store with sample products.','截自 Shopify 测试店铺，商品为示例数据。产品界面为英文。']
   },
   {
-    name:'IBKR Tax Report', id:'cgt', ui:'en', field:['Tax reporting tool','税务报表工具'],
+    name:'IBKR Tax Report', id:'cgt', ui:'en', field:['Tax reporting','税务报表工具'],
     liveUrl:'https://cgt.nomad403.cc/',
-    line:['Capital gains working papers from IBKR statements','用盈透证券账单生成资本利得税底稿'],
-    summary:['For Australian investors, SMSF trustees and their accountants. Upload the CSV statements from Interactive Brokers to get a working paper in PDF and CSV. It matches each sale to its purchase, converts amounts at Reserve Bank daily rates and checks the result against the broker’s own figures. A registered tax agent should review it before lodging.',
-      '适合澳洲投资者、自管养老金（SMSF）受托人和他们的会计。上传盈透证券的 CSV 账单，就能得到 PDF 和 CSV 格式的底稿。工具会把每笔卖出和对应的买入配对，按澳洲央行每日汇率换算，再和券商自己的数字核对。申报前应由注册税务代理复核。'],
-    shots:[['cgt-summary','Net capital gain and the figures behind it, with files to download','净资本利得和各项构成，可下载完整文件'],
-      ['cgt-recon','Reconciliation against the broker’s figures, with every closed parcel listed','与券商数据的核对结果，并列出每一笔已平仓交易']],
+    line:['Capital gains reports in Australian dollars.','根据盈透证券交易记录生成澳元资本利得报表。'],
+    summary:['Import your Interactive Brokers statements to match sales to purchases and convert the figures to AUD at daily Reserve Bank rates. The report flags differences from the broker’s figures. Export a PDF and CSV for your registered tax agent to review before lodgement.',
+      '导入盈透证券的 CSV 账单，逐笔匹配买卖记录，按澳洲央行每日汇率换算成澳元。与券商数据有出入的地方会单独标明，报税前可以导出 PDF 和 CSV 给注册税务代理复核。'],
+    shots:[['cgt-summary','Net capital gain, its components and downloadable working papers','净资本利得和各项构成，可下载完整文件'],
+      ['cgt-recon','Reconciliation totals and a list of closed parcels','与券商对账的结果和已平仓交易明细']],
     note:['Captured with the built-in sample account, which is fictional.','使用产品自带的虚构示例账户截图。产品界面为英文。']
   },
   {
     name:'AislePing', id:'aisle', field:['Browser extension','浏览器扩展'],
-    line:['Compares Coles and Woolworths on the product page','在商品页比较 Coles 和 Woolworths 的价格'],
-    summary:['Open a product at Coles and AislePing finds the same barcode at Woolworths, then shows both prices on the page. On Woolworths pages it shows the Coles price you last saw. Multi-buy deals are worked out per item. Shoppers can save a target price and get an alert when it’s reached.',
-      '打开 Coles 的商品页，AislePing 会用条形码找到 Woolworths 的同款商品，把两边的价格一起显示出来；在 Woolworths 的商品页，则显示你上次看到的 Coles 价格。多件优惠会折算成每件的价格。也可以设定目标价，到价时收到提醒。'],
-    shots:[['cart-panel','Product page overlay showing the price for one item and the multi-buy offer','商品页上的比价浮层，同时展示单买价格和多件优惠'],
-      ['cart-list','Saved items with price targets, paused alerts and stale prices','清单里的目标价、已暂停的提醒和过期价格']],
-    note:['Captured from the extension with test products. Interface shown in English translation.','截自运行中的浏览器扩展，商品与价格使用测试数据。']
+    line:['Price comparisons and alerts for Coles and Woolworths.','Coles 与 Woolworths 同款比价及到价提醒。'],
+    summary:['AislePing uses the barcode to find the same item at Woolworths while you shop at Coles. It shows how much each item costs in a multi-buy deal. On Woolworths, you see the last Coles price you checked. Set a target price for an alert.',
+      '逛 Coles 网店时，可以按条形码查到 Woolworths 的同款价格。遇到多件优惠，会写清楚要买几件、每件合多少钱。在 Woolworths 页面能看到你上次查到的 Coles 价格，也可以设到价提醒。'],
+    shots:[['cart-panel','Product page overlay showing the price for one item and the multi-buy offer','单买和多件优惠的价格对比'],
+      ['cart-list','Saved items with price targets, paused alerts and stale prices','已收藏的商品、目标价和提醒状态']],
+    note:['Captured from the extension with test products. Translated from Chinese for this portfolio.','截自运行中的浏览器扩展，商品与价格使用测试数据。']
   },
   {
     name:'Tax Workpaper', id:'tax', field:['Workflow automation','工作流自动化'],
-    line:['Finds gaps and duplicates in tax documents','找出报税资料里的缺漏和重复'],
-    summary:['Tax Workpaper reads supported PDF statements, then flags missing periods and amounts counted twice. It prepares a worksheet and an evidence pack to check against. Files are read in the browser and aren’t uploaded, and users lodge their own returns through myTax.',
-      'Tax Workpaper 读取支持的 PDF 账单，标出缺失的账期和重复计算的金额，再生成底稿和凭证包供核对。文件只在浏览器里读取，不会上传；申报由用户自己在 myTax 提交。'],
+    line:['Statement checks for missing months and duplicate amounts.','检查账单是否缺月、金额是否重复计算。'],
+    summary:['Check supported PDF statements for missing months and amounts that may have been counted twice. Your files stay in your browser. You get a worksheet and supporting documents to review before you lodge through myTax.',
+      '在浏览器里打开支持的 PDF 账单，就能检查缺了哪几个月、哪些金额可能算了两遍。文件不用上传。核对好底稿和凭证后，你再自行通过 myTax 申报。'],
     shots:[['tax-checks','Reconciliation checks with the documents and amounts that need review','对账页列出需要复核的单据和金额'],
       ['tax-result','Separate income, deductions and estimated tax for each person','按人分别列出收入、抵扣和税额估算']],
     note:['Captured from a product walkthrough using fictional records.','截自产品操作录屏，使用虚构的测试资料。']
   },
   {
-    name:'Rate Review', id:'rate', field:['Broker software','经纪人工具'],
+    name:'Rate Review', id:'rate', field:['Mortgage software','房贷经纪人工具'],
     liveUrl:'https://chrisudf.github.io/rate-review/',
-    line:['Checks home loans against published lender rates','用各银行的公开利率核对房贷'],
-    summary:['Australian mortgage brokers can check one loan, or load a client list to see which loans are worth reviewing. Rates come from the data lenders publish under the Consumer Data Right and are refreshed twice a week. Each comparison includes lender fees and switching costs in the first-year saving.',
-      '澳洲房贷经纪人可以核对一笔贷款，也可以导入客户清单，找出值得重新谈的贷款。利率来自各银行按澳洲消费者数据权（CDR）公开的数据，每周更新两次。首年节省金额已计入银行费用和转贷成本。'],
+    line:['Home loan comparisons and refinancing cost estimates.','房贷利率比较、转贷成本与节省金额估算。'],
+    summary:['Check one home loan or a full client list against Australian lenders’ published rates. See the monthly repayment, estimated first-year savings after fees and how long it could take to recover switching costs. Rates update twice a week.',
+      '房贷经纪人可以查一笔贷款，也可以导入整份客户清单。每个方案都列出月供、扣除费用后的首年预计节省额，以及多久能抵掉转贷成本。银行公开利率每周更新两次。'],
     shots:[['rate-check','Loan details and eligibility filters in the broker view','经纪人视图中的贷款信息与筛选条件'],
       ['rate-results','Published rates, monthly repayments and the time to recover switching costs','各机构公开利率、每月还款额和转贷回本周期']],
     note:['Captured with the product’s default loan. Rates shown are from 18 December 2026.','截图沿用产品默认贷款参数，利率数据取自 2026 年 12 月 18 日。']
@@ -71,9 +71,9 @@ const cases = [
   {
     name:'Portfolio 3D', id:'blackwall', field:['Interactive website','交互网站'],
     liveUrl:'https://chrisudf.github.io/',
-    line:['A personal portfolio set in a 3D city','放在 3D 城市里的个人作品集'],
-    summary:['A personal portfolio built as a 3D city. Visitors move from a street entrance through a floating gallery to a rooftop above the skyline. A grid view goes straight to the projects.',
-      '一个做成 3D 城市的个人作品集。访客从街边入口进入，穿过悬浮画廊，最后到达俯瞰城市的天台。想直接看作品，可以切换到网格视图。'],
+    line:['An interactive 3D gallery with a project index.','交互式 3D 展厅与作品索引。'],
+    summary:['Visitors can fly from the street to a gallery above the city. Anyone looking for a particular project can switch to the grid and go straight to it.',
+      '访客可以从街边飞上悬浮画廊，逛完再到天台看夜景。想找某件作品，切到网格视图就能直接打开。'],
     shots:[['blackwall','The entrance at street level','从街道望向入口'],['mesh','The same scene in wireframe','同一机位的线框视图']]
   }
 ]

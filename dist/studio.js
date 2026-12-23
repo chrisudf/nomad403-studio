@@ -7,22 +7,16 @@ const t = (en,cn) => zh ? cn : en
 const resource = path => path
 const artFile = name => resource('assets/'+name+'.webp')
 const shot = (name,ui) => artFile('shots/'+name+(ui ? '-'+ui : t('-en','-zh')))
-function cover(c){
-  switch(c.id){
-    case 'wing':
-      return c.shots.map(([name])=>`<img alt="" loading="lazy" src="${shot(name)}">`).join('')
-    case 'blackwall':
-      return `<img loading="lazy" src="${artFile('blackwall')}" alt=""><img class="mesh" loading="lazy" src="${artFile('mesh')}" alt="">`
-    case 'aisle':
-      return `<img loading="lazy" src="${artFile(t('cart','cart-zh'))}" alt="">`
-    default:
-      return projectArt(c.id)
-  }
+function cover({id}){
+  const city=id==='blackwall'
+  const src=artFile(city ? 'blackwall' : 'covers/'+id)
+  const mesh=city ? `<img class="mesh" loading="lazy" src="${artFile('mesh')}" alt="">` : ''
+  return `<img loading="lazy" decoding="async" src="${src}" alt="">${mesh}`
 }
 function renderProjects(){
   $('.projects').innerHTML=cases.map(c=>`
     <button class="project" aria-haspopup="dialog" data-id="${c.id}">
-      <span class="cover ${c.id==='wing'?'phones':''}" aria-hidden="true">${cover(c)}</span>
+      <span class="cover" aria-hidden="true">${cover(c)}</span>
       <span class="meta">${c.name}<small>${t(...c.field)}</small></span>
       <span class="tagline">${t(...c.line)}</span>
     </button>`).join('')
