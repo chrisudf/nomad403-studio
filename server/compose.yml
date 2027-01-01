@@ -4,6 +4,11 @@ services:
   studio-mail:
     build: .
     restart: unless-stopped
+    logging: # Docker keeps logs forever by default; cap at 30 MB
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     env_file: .env
     expose: ["8080"]
     networks: [web]
